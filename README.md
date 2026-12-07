@@ -26,7 +26,6 @@ Under the hood, it replays 16 seasons of ATP results (2010–2025, about 45k mat
 * **Redis caching:** order-independent cache keys with async pooling, **0.19 ms cached vs 8.4 ms uncached** median server time (measured locally).
 * **PostgreSQL model snapshots:** warm starts load the trained model in about 0.1 s instead of retraining (about 11 s).
 * **Fault-tolerant:** the API keeps serving if Redis or Postgres goes down.
-=======
 * **LangGraph scouting agent:** an LLM answers matchup questions by calling the model's API as tools, and every number in its report is checked against the tool outputs by deterministic code, with an automatic retry if anything doesn't match.
 
 ---
@@ -191,7 +190,6 @@ Training data is augmented with both player orders, and predictions average both
 | `GET /h2h?p1=&p2=` | Head-to-head record |
 | `GET /system-status` | Cache stats, database status, data freshness |
 
->>>>>>> f02d99c (Add LangGraph scouting agent)
 ```json
 // POST /predict
 { "pA_name": "Jannik Sinner", "pB_name": "Carlos Alcaraz" }
@@ -242,7 +240,6 @@ python -m agent "Who wins Sinner vs Alcaraz at the US Open, and why?"
 SCOUT_PROVIDER=ollama python -m agent "..."   # or free, with a local model via Ollama
 python -m evals.run_eval --api-url http://127.0.0.1:8000
 pytest -q                        # no API key needed
->>>>>>> f02d99c (Add LangGraph scouting agent)
 ```
 
 ---
@@ -257,7 +254,6 @@ pytest -q                        # no API key needed
 =======
 - [x] LangGraph scouting agent with grounding checks and evals
 - [ ] MCP server exposing the model as tools
->>>>>>> f02d99c (Add LangGraph scouting agent)
 - [ ] 128-player bracket simulator for the official 2026 draw
 
 ---
