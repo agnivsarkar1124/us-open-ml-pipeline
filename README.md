@@ -26,10 +26,8 @@ Under the hood, it replays 16 seasons of ATP results (2010–2025, about 45k mat
 * **Redis caching:** order-independent cache keys with async pooling, **0.19 ms cached vs 8.4 ms uncached** median server time (measured locally).
 * **PostgreSQL model snapshots:** warm starts load the trained model in about 0.1 s instead of retraining (about 11 s).
 * **Fault-tolerant:** the API keeps serving if Redis or Postgres goes down.
-<<<<<<< HEAD
 =======
 * **LangGraph scouting agent:** an LLM answers matchup questions by calling the model's API as tools, and every number in its report is checked against the tool outputs by deterministic code, with an automatic retry if anything doesn't match.
->>>>>>> f02d99c (Add LangGraph scouting agent)
 
 ---
 
@@ -54,7 +52,6 @@ Reproduce with `python evaluate.py`. Full metrics are in [`eval/results.json`](e
 
 ---
 
-<<<<<<< HEAD
 ## Features
 
 All features are Player A minus Player B, computed from matches before the one being predicted:
@@ -236,7 +233,6 @@ uvicorn main:app --reload        # http://127.0.0.1:8000/docs
 
 pip install -r requirements-dev.txt
 python evaluate.py               # reproduce the backtest
-<<<<<<< HEAD
 =======
 
 # scouting agent
