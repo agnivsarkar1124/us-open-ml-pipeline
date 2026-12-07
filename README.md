@@ -100,7 +100,6 @@ Training data is augmented with both player orders, and predictions average both
 | `POST /predict` | Win probability and breakdown for a matchup |
 | `GET /system-status` | Cache stats, database status, data freshness |
 
-=======
 ## Scouting Agent
 
 Ask a question in plain English and get a structured scouting report backed by the model:
@@ -231,7 +230,6 @@ uvicorn main:app --reload        # http://127.0.0.1:8000/docs
 
 pip install -r requirements-dev.txt
 python evaluate.py               # reproduce the backtest
-=======
 
 # scouting agent
 pip install -r requirements-agent.txt
@@ -250,8 +248,7 @@ pytest -q                        # no API key needed
 - [x] Leakage-free backtest against Elo baselines
 - [x] Serve/return, surface and form features
 - [x] Redis caching + PostgreSQL model snapshots
-<<<<<<< HEAD
-=======
+
 - [x] LangGraph scouting agent with grounding checks and evals
 - [ ] MCP server exposing the model as tools
 - [ ] 128-player bracket simulator for the official 2026 draw
